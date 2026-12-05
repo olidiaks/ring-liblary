@@ -29,6 +29,8 @@ public:
         friend DRG<Key, Info>;
         Iterator();
 
+        Iterator(BaseNode *pointer);
+
     public:
         Iterator(Iterator &other);
 
@@ -63,7 +65,11 @@ template<typename Key, typename Info>
 
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator::Iterator() {
-    this->pointer = sentinel;
+    pointer = nullptr;
+}
+
+template<typename Key, typename Info>
+DRG<Key, Info>::Iterator::Iterator(BaseNode *pointer) : pointer(pointer) {
 }
 
 template<typename Key, typename Info>
@@ -123,7 +129,7 @@ DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
-    Iterator it;
+    Iterator it(sentinel.next);
     return it++;
 }
 
