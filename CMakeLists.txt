@@ -18,6 +18,11 @@ add_executable(lab2
         shuffle.h
         DRG.h)
 
+if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
+    add_link_options(-fsanitize=address)
+endif ()
+
 add_executable(drg_constructor_test
         tests/drg_constructor_test.cpp
         DRG.h)
