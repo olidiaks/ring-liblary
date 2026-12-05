@@ -35,6 +35,8 @@ public:
 
 
     Iterator end();
+
+    Iterator begin();
 };
 
 template<typename Key, typename Info>
@@ -51,6 +53,11 @@ DRG<Key, Info>::Iterator::Iterator(void *pointer) {
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
     return Iterator(&sentinel);
+}
+
+template<typename Key, typename Info>
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
+    return Iterator(sentinel.next);
 }
 
 
