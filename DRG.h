@@ -45,6 +45,8 @@ public:
         Iterator operator++(int);
 
         Iterator operator--();
+
+        Iterator operator--(int);
     };
 
 
@@ -106,6 +108,12 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--() {
     Iterator it(this);
     pointer = pointer->prev;
     return it;
+}
+
+template<typename Key, typename Info>
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
+    pointer = pointer->prev;
+    return *this;
 }
 
 template<typename Key, typename Info>
