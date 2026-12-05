@@ -93,7 +93,7 @@ bool DRG<Key, Info>::Iterator::operator==(const Iterator &other) const {
 
 template<typename Key, typename Info>
 bool DRG<Key, Info>::Iterator::operator!=(const Iterator &other) const {
-    return *this != other;
+    return !(*this == other);
 }
 
 template<typename Key, typename Info>
