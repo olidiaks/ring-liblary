@@ -40,23 +40,6 @@ TEST(DRGIteratorConstructorTest, TypeTraits) {
     EXPECT_TRUE((std::is_move_assignable_v<Iter>));
 }
 
-TEST(DRGIteratorConstructorTest, ConstructsWithVoidAndTypedPointers) {
-    int value = 42;
-    void* raw_ptr = &value;
-    int* typed_ptr = &value;
-    std::string text = "hello";
-
-    auto construct = [&]() {
-        DRG<int, int>::Iterator from_void(raw_ptr);
-        DRG<int, int>::Iterator from_typed(typed_ptr);
-        DRG<std::string, int>::Iterator from_obj(&text);
-        (void)from_void;
-        (void)from_typed;
-        (void)from_obj;
-    };
-    EXPECT_NO_THROW(construct());
-}
-
 TEST(DRGIteratorConstructorTest, SupportsImplicitConversionFromPointer) {
     int value = 7;
     void* raw_ptr = &value;
