@@ -30,6 +30,7 @@ target_link_libraries(drg_iterator_constructor_test PRIVATE GTest::gtest_main)
 
 add_executable(drg_iterator_copy_constructor_test
         tests/drg_iterator_copy_constructor_test.cpp
+        tests/drg_iterator_copy_operations_test.cpp
         DRG.h)
 target_link_libraries(drg_iterator_copy_constructor_test PRIVATE GTest::gtest_main)
 
