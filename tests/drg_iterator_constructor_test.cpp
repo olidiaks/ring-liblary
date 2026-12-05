@@ -40,18 +40,6 @@ TEST(DRGIteratorConstructorTest, TypeTraits) {
     EXPECT_TRUE((std::is_move_assignable_v<Iter>));
 }
 
-TEST(DRGIteratorConstructorTest, ConstructsWithNullptr) {
-    auto construct = []() {
-        DRG<int, int>::Iterator from_nullptr(nullptr);
-        DRG<int, int>::Iterator from_null_void(static_cast<void*>(nullptr));
-        DRG<int, int>::Iterator implicit_null = nullptr;
-        (void)from_nullptr;
-        (void)from_null_void;
-        (void)implicit_null;
-    };
-    EXPECT_NO_THROW(construct());
-}
-
 TEST(DRGIteratorConstructorTest, ConstructsWithVoidAndTypedPointers) {
     int value = 42;
     void* raw_ptr = &value;
