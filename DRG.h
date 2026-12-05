@@ -31,7 +31,7 @@ public:
         friend DRG<Key, Info>;
 
     protected:
-        Iterator(void *pointer);
+        Iterator();
 
     public:
         Iterator(Iterator &other);
@@ -43,6 +43,8 @@ public:
         bool operator==(const Iterator &other) const;
 
         bool operator!=(const Iterator &other) const;
+
+        Iterator operator++();
     };
 
 
@@ -58,8 +60,8 @@ template<typename Key, typename Info>
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(void *pointer) {
-    this->pointer = pointer;
+DRG<Key, Info>::Iterator::Iterator() {
+    this->pointer = sentinel;
 }
 
 template<typename Key, typename Info>
@@ -84,6 +86,11 @@ bool DRG<Key, Info>::Iterator::operator==(const Iterator &other) const {
 template<typename Key, typename Info>
 bool DRG<Key, Info>::Iterator::operator!=(const Iterator &other) const {
     return this != other;
+}
+
+template<typename Key, typename Info>
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++() {
+    pointer = pointer->next;
 }
 
 template<typename Key, typename Info>
