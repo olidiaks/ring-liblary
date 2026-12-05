@@ -41,6 +41,8 @@ public:
         Iterator operator=(const Iterator &other);
 
         bool operator==(const Iterator &other) const;
+
+        bool operator!=(const Iterator &other) const;
     };
 
 
@@ -77,6 +79,11 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(const Iter
 template<typename Key, typename Info>
 bool DRG<Key, Info>::Iterator::operator==(const Iterator &other) const {
     return pointer == other.pointer;
+}
+
+template<typename Key, typename Info>
+bool DRG<Key, Info>::Iterator::operator!=(const Iterator &other) const {
+    return this != other;
 }
 
 template<typename Key, typename Info>
