@@ -1,34 +1,36 @@
 #include <gtest/gtest.h>
 
-#include <type_traits>
+#include <utility>
 
 #include "../DRG.h"
 
-TEST(DRGIteratorCopyOperationsTest, CopiesIteratorFromMutableLvalue) {
+TEST(DRGIteratorCopyOperationsTest, CopyConstructorCopiesIterator) {
     using Iterator = DRG<int, int>::Iterator;
     DRG<int, int> drg;
     Iterator source = drg.begin();
+    Iterator copy(source);
 
-    EXPECT_NO_THROW({
-        Iterator copy(source);
-        (void)copy;
-    });
+    EXPECT_TRUE(copy == source);
 }
 
-TEST(DRGIteratorCopyOperationsTest, IsCopyConstructibleFromConstIterator) {
+TEST(DRGIteratorCopyOperationsTest, CopyAssignmentCopiesIterator) {
     using Iterator = DRG<int, int>::Iterator;
+    DRG<int, int> drg;
+    Iterator source = drg.begin();
+    Iterator destination = drg.end();
 
-    EXPECT_TRUE((std::is_copy_constructible_v<Iterator>));
+    destination = source;
+
+    EXPECT_TRUE(destination == source);
 }
 
-TEST(DRGIteratorCopyOperationsTest, SupportsCopyAssignment) {
+TEST(DRGIteratorCopyOperationsTest, MoveAssignmentCopiesIterator) {
     using Iterator = DRG<int, int>::Iterator;
+    DRG<int, int> drg;
+    Iterator source = drg.begin();
+    Iterator destination = drg.end();
 
-    EXPECT_TRUE((std::is_copy_assignable_v<Iterator>));
-}
+    destination = std::move(source);
 
-TEST(DRGIteratorCopyOperationsTest, SupportsMoveAssignment) {
-    using Iterator = DRG<int, int>::Iterator;
-
-    EXPECT_TRUE((std::is_move_assignable_v<Iterator>));
+    EXPECT_TRUE(destination == source);
 }
