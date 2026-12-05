@@ -50,7 +50,7 @@ DRG<Key, Info>::Iterator::Iterator(void *pointer) {
 
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
-    return Iterator(sentinel);
+    return Iterator(&sentinel);
 }
 
 
