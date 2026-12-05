@@ -5,7 +5,7 @@
 #ifndef LAB2_DRG_H
 #define LAB2_DRG_H
 
-template<typename Key, typename Info>;
+template<typename Key, typename Info>
 
 class DRG {
 private:
@@ -27,7 +27,8 @@ public:
     DRG();
 };
 
-inline DRG::DRG() {
+template<typename Key, typename Info>
+::DRG<Key, Info>::DRG() {
     sentinel.next = nullptr;
     sentinel.prev = nullptr;
 }
