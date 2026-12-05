@@ -24,12 +24,25 @@ private:
 
 public:
     DRG();
+
+    class Iterator {
+    private:
+        void *pointer;
+
+    public:
+        Iterator(void *pointer);
+    };
 };
 
 template<typename Key, typename Info>
 ::DRG<Key, Info>::DRG() {
     sentinel.next = nullptr;
     sentinel.prev = nullptr;
+}
+
+template<typename Key, typename Info>
+DRG<Key, Info>::Iterator::Iterator(void *pointer) {
+    this->pointer = pointer;
 }
 
 
