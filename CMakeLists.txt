@@ -9,6 +9,10 @@ FetchContent_Declare(
         GIT_TAG main
 )
 FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+include(GoogleTest)
+
 add_executable(lab2
         shuffle.cpp
         shuffle.h
