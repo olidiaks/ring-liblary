@@ -26,6 +26,7 @@ When the user asks to write unit tests for a specific function or method, follow
       gtest_discover_tests(<test_target>)
       ```
       (Ensure `enable_testing()` and `include(GoogleTest)` remain enabled in `CMakeLists.txt`.)
+    - Add `<test_target>` to the `DEPENDS` list of the `run-test` custom target in `CMakeLists.txt` so running `run-test` in IntelliJ IDEA builds and executes all tests via `ctest`.
 4. **Commit changes automatically**:
     - Stage only the newly created test file and `CMakeLists.txt` (`git add <test_file> CMakeLists.txt`), and commit
       them with a concise message (e.g., `Add unit tests for <function_or_method>`).
