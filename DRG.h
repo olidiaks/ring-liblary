@@ -32,17 +32,25 @@ public:
     public:
         Iterator(void *pointer);
     };
+
+
+    Iterator end();
 };
 
 template<typename Key, typename Info>
 ::DRG<Key, Info>::DRG() {
-    sentinel.next = nullptr;
-    sentinel.prev = nullptr;
+    sentinel.next = &sentinel;
+    sentinel.prev = &sentinel;
 }
 
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator::Iterator(void *pointer) {
     this->pointer = pointer;
+}
+
+template<typename Key, typename Info>
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
+    return Iterator(sentinel);
 }
 
 
