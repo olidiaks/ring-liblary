@@ -31,6 +31,10 @@ public:
 
     public:
         Iterator(void *pointer);
+
+        Iterator(Iterator &other);
+
+        Iterator(Iterator &&other) noexcept;
     };
 
 
@@ -48,6 +52,14 @@ template<typename Key, typename Info>
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator::Iterator(void *pointer) {
     this->pointer = pointer;
+}
+
+template<typename Key, typename Info>
+DRG<Key, Info>::Iterator::Iterator(Iterator &other) : pointer(other.pointer) {
+}
+
+template<typename Key, typename Info>
+DRG<Key, Info>::Iterator::Iterator(Iterator &&other) noexcept : pointer(other.pointer) {
 }
 
 template<typename Key, typename Info>
