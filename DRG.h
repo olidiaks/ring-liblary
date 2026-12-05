@@ -29,6 +29,7 @@ public:
     private:
         void *pointer;
 
+    protected:
         Iterator(void *pointer);
 
     public:
