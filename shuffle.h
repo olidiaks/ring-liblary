@@ -5,4 +5,9 @@
 #ifndef LAB2_SHUFFLE_H
 #define LAB2_SHUFFLE_H
 
+
+class shuffle {
+};
+
+
 #endif //LAB2_SHUFFLE_H
