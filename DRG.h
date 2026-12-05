@@ -6,7 +6,6 @@
 #define LAB2_DRG_H
 
 template<typename Key, typename Info>
-
 class DRG {
 private:
     struct Node {
