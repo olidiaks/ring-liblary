@@ -8,29 +8,25 @@
 template<typename Key, typename Info>
 class DRG {
 private:
-    struct Node {
+    struct BaseNode {
+        BaseNode *prev;
+        BaseNode *next;
+    };
+
+    struct Node : BaseNode {
         Key key;
         Info info;
-        void *next;
-        void *prev;
     };
 
-    struct Sentinel {
-        void *prev;
-        void *next;
-    };
-
-    Sentinel sentinel;
+    BaseNode sentinel;
 
 public:
     DRG();
 
     class Iterator {
     private:
-        void *pointer;
+        BaseNode *pointer;
         friend DRG<Key, Info>;
-
-    protected:
         Iterator();
 
     public:
@@ -90,7 +86,9 @@ bool DRG<Key, Info>::Iterator::operator!=(const Iterator &other) const {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++() {
+    Iterator it(this);
     pointer = pointer->next;
+    return it;
 }
 
 template<typename Key, typename Info>
@@ -100,7 +98,8 @@ DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
-    return Iterator(sentinel.next);
+    Iterator it;
+    return it++;
 }
 
 
