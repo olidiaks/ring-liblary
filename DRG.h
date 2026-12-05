@@ -28,6 +28,7 @@ public:
     class Iterator {
     private:
         void *pointer;
+        friend DRG<Key, Info>;
 
     protected:
         Iterator(void *pointer);
@@ -37,9 +38,7 @@ public:
 
         Iterator(Iterator &&other) noexcept;
 
-        Iterator operator=(const Iterator other);
-
-        Iterator operator=(Iterator &&other) noexcept;
+        Iterator operator=(const Iterator &other);
 
         bool operator==(const Iterator &other) const;
     };
@@ -70,15 +69,8 @@ DRG<Key, Info>::Iterator::Iterator(Iterator &&other) noexcept : pointer(other.po
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(const Iterator other) {
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(const Iterator &other) {
     pointer = other.pointer;
-    return *this;
-}
-
-template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator
-=(Iterator &&other) noexcept {
-    pointer = std::move(other.pointer);
     return *this;
 }
 
