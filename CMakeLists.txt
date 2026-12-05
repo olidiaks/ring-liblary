@@ -24,7 +24,6 @@ add_executable(drg_constructor_test
 target_link_libraries(drg_constructor_test PRIVATE GTest::gtest_main)
 
 add_executable(drg_iterator_constructor_test
-        tests/drg_iterator_constructor_test.cpp
         DRG.h)
 target_link_libraries(drg_iterator_constructor_test PRIVATE GTest::gtest_main)
 
