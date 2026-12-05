@@ -11,4 +11,5 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(googletest)
 add_executable(lab2
         shuffle.cpp
-        shuffle.h)
+        shuffle.h
+        DRG.h)
