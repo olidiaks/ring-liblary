@@ -17,3 +17,9 @@ add_executable(lab2
         shuffle.cpp
         shuffle.h
         DRG.h)
+
+add_executable(drg_constructor_test
+        tests/drg_constructor_test.cpp
+        DRG.h)
+target_link_libraries(drg_constructor_test PRIVATE GTest::gtest_main)
+gtest_discover_tests(drg_constructor_test)
