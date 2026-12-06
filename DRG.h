@@ -264,7 +264,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
 
 template<typename Key, typename Info>
 bool DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
-    if (it.pointer == nullptr) return false;
+    if (it.pointer == nullptr || it.sentinel != &sentinel) return false;
     Node *newNode = new Node();
     newNode->key = key;
     newNode->info = info;
@@ -285,7 +285,7 @@ void DRG<Key, Info>::insert(const Key &key, const Info &info) {
 template<typename Key, typename Info>
 bool DRG<Key, Info>::remove(Iterator it) {
     BaseNode *ptr = it.pointer;
-    if (it.pointer == nullptr || it.pointer == &sentinel) {
+    if (it.pointer == nullptr || it.pointer == &sentinel || sentinel.pointer != &sentinel) {
         return false;
     }
     BaseNode *prev = ptr->prev;
@@ -307,6 +307,7 @@ bool DRG<Key, Info>::remove() {
 template<typename Key, typename Info>
 Key &DRG<Key, Info>::get_key(const Iterator &it) const {
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_key: cannot retrieve a key from a null iterator.");
+    if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from different DRG");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from the end iterator.");
 
     return it.pointer->key;
