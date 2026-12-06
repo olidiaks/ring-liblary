@@ -66,8 +66,9 @@ public:
 
         bool is_null() const;
 
-        bool is_end() const;
+        bool is_begin() const;
 
+        bool is_end() const;
 
         ~Iterator();
     };
@@ -231,6 +232,12 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-=(int n) {
 template<typename Key, typename Info>
 bool DRG<Key, Info>::Iterator::is_null() const {
     return pointer == nullptr;
+}
+
+template<typename Key, typename Info>
+bool DRG<Key, Info>::Iterator::is_begin() const {
+    if (pointer == nullptr || sentinel == nullptr) return false;
+    return pointer == sentinel->next;
 }
 
 template<typename Key, typename Info>
