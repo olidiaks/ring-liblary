@@ -32,7 +32,7 @@ public:
         Iterator(BaseNode *pointer);
 
     public:
-        Iterator(Iterator &other);
+        Iterator(const Iterator &other);
 
         Iterator(Iterator &&other) noexcept;
 
@@ -91,7 +91,7 @@ DRG<Key, Info>::Iterator::Iterator(BaseNode *pointer) : pointer(pointer) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(Iterator &other) : pointer(other.pointer) {
+DRG<Key, Info>::Iterator::Iterator(const Iterator &other) : pointer(other.pointer) {
 }
 
 template<typename Key, typename Info>
@@ -141,7 +141,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) const {
     if (n < 0) {
-        return *this - (-n);
+        return *this - (n * -1);
     }
     Iterator it(*this);
     for (int i = 0; i < n; i++) {
@@ -153,7 +153,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) con
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
     if (n < 0) {
-        return *this -= (-n);
+        return *this -= (n * -1);
     }
     for (int i = 0; i < n; i++) {
         pointer = pointer->next;
@@ -177,7 +177,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-(int n) const {
     if (n < 0) {
-        return *this + (-n);
+        return *this + (n * -1);
     }
     Iterator it(*this);
     for (int i = 0; i < n; i++) {
@@ -189,7 +189,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-(int n) con
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-=(int n) {
     if (n < 0) {
-        return *this += (-n);
+        return *this += (n * -1);
     }
     for (int i = 0; i < n; i++) {
         pointer = pointer->prev;
