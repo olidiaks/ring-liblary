@@ -23,6 +23,8 @@ private:
 public:
     DRG();
 
+    void insert(Key key, Info info);
+
     class Iterator {
     private:
         BaseNode *pointer;
@@ -67,6 +69,8 @@ public:
     Iterator end();
 
     Iterator begin();
+
+    void insert(const Iterator &it, Key key, Info info);
 };
 
 template<typename Key, typename Info>
@@ -193,6 +197,16 @@ template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
     Iterator it(sentinel.next);
     return it++;
+}
+
+template<typename Key, typename Info>
+void DRG<Key, Info>::insert(const Iterator &it, Key key, Info info) {
+    Node newNode = new Node;
+    newNode.key = key;
+    newNode.info = info;
+    newNode.next = it.pointer->next;
+    newNode.prev = it.pointer;
+    it.pointer->next = &newNode;
 }
 
 
