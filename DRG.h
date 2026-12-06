@@ -25,13 +25,17 @@ public:
 
     class Iterator {
     private:
+        BaseNode *sentinel;
         BaseNode *pointer;
         friend DRG<Key, Info>;
-        Iterator();
 
-        Iterator(BaseNode *pointer);
+        Iterator(BaseNode *sentinel);
+
+        Iterator(BaseNode *pointer, BaseNode *sentinel);
 
     public:
+        Iterator();
+
         Iterator(const Iterator &other);
 
         Iterator(Iterator &&other) noexcept;
@@ -93,27 +97,32 @@ template<typename Key, typename Info>
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator() {
-    pointer = nullptr;
+DRG<Key, Info>::Iterator::Iterator(BaseNode *sentinel) : pointer(nullptr), sentinel(sentinel) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(BaseNode *pointer) : pointer(pointer) {
+DRG<Key, Info>::Iterator::Iterator() : pointer(nullptr), sentinel(nullptr) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(const Iterator &other) : pointer(other.pointer) {
+DRG<Key, Info>::Iterator::Iterator(BaseNode *pointer, BaseNode *sentinel) : pointer(pointer), sentinel(sentinel) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(Iterator &&other) noexcept : pointer(other.pointer) {
+DRG<Key, Info>::Iterator::Iterator(const Iterator &other) : pointer(other.pointer), sentinel(other.sentinel) {
+}
+
+template<typename Key, typename Info>
+DRG<Key, Info>::Iterator::Iterator(Iterator &&other) noexcept : pointer(other.pointer), sentinel(other.sentinel) {
 }
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(const Iterator &other) {
     if (this == &other) {
+        return *this;
     }
     pointer = other.pointer;
+    sentinel = other.sentinel;
     return *this;
 }
 
@@ -123,12 +132,13 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(Iterator &
         return *this;
     }
     pointer = other.pointer;
+    sentinel = other.sentinel;
     return *this;
 }
 
 template<typename Key, typename Info>
 bool DRG<Key, Info>::Iterator::operator==(const Iterator &other) const {
-    return pointer == other.pointer;
+    return pointer == other.pointer && sentinel == other.sentinel;
 }
 
 template<typename Key, typename Info>
@@ -225,7 +235,7 @@ bool DRG<Key, Info>::Iterator::is_null() const {
 
 template<typename Key, typename Info>
 bool DRG<Key, Info>::Iterator::is_sentinel() const {
-    return pointer == &sentinel;
+    return pointer == sentinel;
 }
 
 template<typename Key, typename Info>
