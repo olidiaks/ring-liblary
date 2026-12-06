@@ -216,6 +216,12 @@ void DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info
 
 template<typename Key, typename Info>
 DRG<Key, Info>::~DRG() {
+    BaseNode *ptr = sentinel.next;
+    while (ptr != &sentinel) {
+        BaseNode *tmp = ptr;
+        delete tmp;
+        ptr = ptr->next;
+    }
 }
 
 
