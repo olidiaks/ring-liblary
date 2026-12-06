@@ -28,6 +28,11 @@ add_executable(drg_constructor_test
         DRG.h)
 target_link_libraries(drg_constructor_test PRIVATE GTest::gtest_main)
 
+add_executable(drg_destructor_test
+        tests/drg_destructor_test.cpp
+        DRG.h)
+target_link_libraries(drg_destructor_test PRIVATE GTest::gtest_main)
+
 add_executable(drg_iterator_constructor_test
         tests/drg_iterator_constructor_test.cpp
         DRG.h)
@@ -102,8 +107,9 @@ target_link_libraries(drg_insert_test PRIVATE GTest::gtest_main)
 enable_testing()
 add_custom_target(run-test
         COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure
-        DEPENDS drg_constructor_test drg_iterator_constructor_test drg_iterator_default_constructor_test drg_iterator_copy_constructor_test drg_iterator_move_assignment_test drg_end_test drg_begin_test drg_iterator_equality_test drg_iterator_inequality_test drg_iterator_increment_test drg_iterator_postfix_increment_test drg_iterator_decrement_test drg_iterator_postfix_decrement_test drg_iterator_subtraction_assignment_test drg_insert_test)
+        DEPENDS drg_constructor_test drg_destructor_test drg_iterator_constructor_test drg_iterator_default_constructor_test drg_iterator_copy_constructor_test drg_iterator_move_assignment_test drg_end_test drg_begin_test drg_iterator_equality_test drg_iterator_inequality_test drg_iterator_increment_test drg_iterator_postfix_increment_test drg_iterator_decrement_test drg_iterator_postfix_decrement_test drg_iterator_subtraction_assignment_test drg_insert_test)
 gtest_discover_tests(drg_constructor_test)
+gtest_discover_tests(drg_destructor_test)
 gtest_discover_tests(drg_iterator_constructor_test)
 gtest_discover_tests(drg_iterator_default_constructor_test)
 gtest_discover_tests(drg_iterator_copy_constructor_test)
