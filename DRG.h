@@ -140,6 +140,9 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) const {
+    if (n < 0) {
+        return *this - (-n);
+    }
     Iterator it(*this);
     for (int i = 0; i < n; i++) {
         it.pointer = it.pointer->next;
@@ -149,6 +152,9 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) con
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
+    if (n < 0) {
+        return *this -= (-n);
+    }
     for (int i = 0; i < n; i++) {
         pointer = pointer->next;
     }
@@ -170,6 +176,9 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-(int n) const {
+    if (n < 0) {
+        return *this + (-n);
+    }
     Iterator it(*this);
     for (int i = 0; i < n; i++) {
         it.pointer = it.pointer->prev;
@@ -179,6 +188,9 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-(int n) con
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-=(int n) {
+    if (n < 0) {
+        return *this += (-n);
+    }
     for (int i = 0; i < n; i++) {
         pointer = pointer->prev;
     }
