@@ -26,11 +26,16 @@ TEST(DRGGetKeyTest, ReturnsMutableReferenceToKey) {
 }
 
 TEST(DRGGetKeyTest, ThrowsForNullIterator) {
-    DRG<int, int> list;
-    DRG<int, int>::Iterator it;
+    DRG<int, int> drg;
+
+    drg.insert(1, 1);
+
+    auto iterator = drg.begin();
+
+    drg.remove(iterator);
 
     try {
-        list.get_key(it);
+        drg.get_key(iterator);
         FAIL() << "Expected get_key to reject a null iterator";
     } catch (const std::out_of_range &error) {
         EXPECT_STREQ(error.what(), "DRG::get_key: cannot retrieve a key from a null iterator.");
