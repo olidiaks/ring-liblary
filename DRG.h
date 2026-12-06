@@ -136,7 +136,7 @@ template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) const {
     Iterator it(*this);
     for (int i = 0; i < n; i++) {
-        pointer = pointer->next;
+        it.pointer = it.pointer->next;
     }
     return it;
 }
