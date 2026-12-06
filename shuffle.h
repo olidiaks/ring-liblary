@@ -14,6 +14,7 @@ template<typename Key, typename Info>
 DRG<Key, Info> Shuffle(const DRG<Key, Info> &first, int start1, int step1, bool direction1,
                        const DRG<Key, Info> &second, int start2, int step2, bool direction2,
                        int length) {
+    DRG<Key, Info> result;
     auto first_iter = first.begin();
     auto second_iter = second.begin();
     first_iter += start1;
@@ -21,15 +22,16 @@ DRG<Key, Info> Shuffle(const DRG<Key, Info> &first, int start1, int step1, bool 
 
     for (int i = 0, coin = 1; i < length; coin = !coin) {
         for (int j = 0; (j < coin ? step1 : step2) && i < length; ++i, ++j) {
-            std::cout << "Key:" << coin
-                ? first.get_key(first_iter)
-                : second.get_key(second_iter)
-                  << " Info:" << coin
-                      ? first_iter.get_info(first_iter)
-                      : second.get_info(second_iter) << std::endl;
+            result.insert((coin
+                               ? first.get_key(first_iter)
+                               : second.get_key(second_iter)),
+                          (coin
+                               ? first.get_info(first_iter)
+                               : second.get_info(second_iter)));
             coin ? ++first_iter : ++second_iter;
         }
     }
+    return result;
 }
 
 
