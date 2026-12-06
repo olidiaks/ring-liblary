@@ -88,6 +88,8 @@ public:
 
     Key &get_key(const Iterator &it) const;
 
+    Info &get_info(const Iterator &it) const;
+
     ~DRG();
 };
 
@@ -312,6 +314,17 @@ Key &DRG<Key, Info>::get_key(const Iterator &it) const {
 
     Node *tmp = static_cast<Node *>(it.pointer);
     return tmp->key;
+}
+
+template<typename Key, typename Info>
+Info &DRG<Key, Info>::get_info(const Iterator &it) const {
+    if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot retrieve a info from a null iterator.");
+    if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_info: cannot retrieve a info from different DRG");
+    if (it.pointer == &sentinel) throw
+            std::out_of_range("DRG::get_info: cannot retrieve a info from the end iterator.");
+
+    Node *tmp = static_cast<Node *>(it.pointer);
+    return tmp->info;
 }
 
 template<typename Key, typename Info>
