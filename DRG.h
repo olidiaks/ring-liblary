@@ -70,7 +70,9 @@ public:
 
     Iterator begin();
 
-    void insert(const Iterator &it, Key key, Info info);
+    void insert(const Iterator &it, const Key &key, const Info &info);
+
+    ~DRG();
 };
 
 template<typename Key, typename Info>
@@ -200,13 +202,20 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
 }
 
 template<typename Key, typename Info>
-void DRG<Key, Info>::insert(const Iterator &it, Key key, Info info) {
-    Node *newNode = new Node;
-    newNode.key = key;
-    newNode.info = info;
-    newNode.next = it.pointer->next;
-    newNode.prev = it.pointer;
-    it.pointer->next = &newNode;
+void DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
+    Node *newNode = new Node();
+    newNode->key = key;
+    newNode->info = info;
+    if (it.pointer == &sentinel) {
+        sentinel.prev = newNode;
+    }
+    newNode->next = it.pointer->next;
+    newNode->prev = it.pointer;
+    it.pointer->next = newNode;
+}
+
+template<typename Key, typename Info>
+DRG<Key, Info>::~DRG() {
 }
 
 
