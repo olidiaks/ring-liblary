@@ -90,6 +90,8 @@ public:
 
     Info &get_info(const Iterator &it) const;
 
+    void set_info(const Iterator &it, const Info &info);
+
     ~DRG();
 };
 
@@ -325,6 +327,18 @@ Info &DRG<Key, Info>::get_info(const Iterator &it) const {
 
     Node *tmp = static_cast<Node *>(it.pointer);
     return tmp->info;
+}
+
+template<typename Key, typename Info>
+void DRG<Key, Info>::set_info(const Iterator &it, const Info &info) {
+    if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot set a info into a null iterator.");
+    if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_info: cannot set a info into different DRG");
+    if (it.pointer == &sentinel)
+        throw
+                std::out_of_range("DRG::get_info: cannot set a info into the end iterator.");
+
+    Node *tmp = static_cast<Node *>(it.pointer);
+    tmp->info = info;
 }
 
 template<typename Key, typename Info>
