@@ -72,6 +72,8 @@ public:
 
     void insert(const Key &key, const Info &info);
 
+    bool remove(const Iterator &it);
+
     ~DRG();
 };
 
@@ -229,6 +231,20 @@ template<typename Key, typename Info>
 void DRG<Key, Info>::insert(const Key &key, const Info &info) {
     Iterator it = end();
     insert(--it, key, info);
+}
+
+template<typename Key, typename Info>
+bool DRG<Key, Info>::remove(const Iterator &it) {
+    if (it.pointer == &sentinel) {
+        return false;
+    }
+    BaseNode *prev = it.pointer->prev;
+    BaseNode *next = it.pointer->next;
+    prev->next = next;
+    next->prev = prev;
+    delete it.pointer;
+    it.pointer = nullptr;
+    return true;
 }
 
 template<typename Key, typename Info>
