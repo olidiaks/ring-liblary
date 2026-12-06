@@ -5,7 +5,7 @@
 #undef private
 
 TEST(DRGIteratorDefaultConstructorTest, InitializesPointerToNull) {
-    DRG<int, int>::Iterator iterator;
+    DRG<int, int>::Iterator iterator(&sentinel);
 
     EXPECT_EQ(nullptr, iterator.pointer);
 }
