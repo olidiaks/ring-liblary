@@ -6,7 +6,12 @@
 
 TEST(DRGGetInfoTest, ThrowsForNullIterator) {
     DRG<int, int> drg;
-    DRG<int, int>::Iterator iterator;
+
+    drg.insert(1, 1);
+
+    auto iterator = drg.begin();
+
+    drg.remove(iterator);
 
     try {
         drg.get_info(iterator);
