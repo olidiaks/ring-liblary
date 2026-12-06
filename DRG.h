@@ -74,6 +74,8 @@ public:
 
     bool remove(const Iterator &it);
 
+    bool remove();
+
     ~DRG();
 };
 
@@ -217,6 +219,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
 
 template<typename Key, typename Info>
 void DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
+    if
     Node *newNode = new Node();
     newNode->key = key;
     newNode->info = info;
@@ -245,6 +248,12 @@ bool DRG<Key, Info>::remove(const Iterator &it) {
     delete it.pointer;
     it.pointer = nullptr;
     return true;
+}
+
+template<typename Key, typename Info>
+bool DRG<Key, Info>::remove() {
+    Iterator it = end();
+    return remove(--it);
 }
 
 template<typename Key, typename Info>
