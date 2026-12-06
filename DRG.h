@@ -48,11 +48,15 @@ public:
 
         Iterator operator++(int);
 
+        Iterator operator+(int n) const;
+
         Iterator operator+=(int n);
 
         Iterator operator--();
 
         Iterator operator--(int);
+
+        Iterator operator-(int n) const;
 
         Iterator operator-=(int n);
 
@@ -129,6 +133,15 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
 }
 
 template<typename Key, typename Info>
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) const {
+    Iterator it(*this);
+    for (int i = 0; i < n; i++) {
+        pointer = pointer->next;
+    }
+    return it;
+}
+
+template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
     for (int i = 0; i < n; i++) {
         pointer = pointer->next;
@@ -147,6 +160,15 @@ template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
     pointer = pointer->prev;
     return *this;
+}
+
+template<typename Key, typename Info>
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-(int n) const {
+    Iterator it(*this);
+    for (int i = 0; i < n; i++) {
+        it.pointer = it.pointer->prev;
+    }
+    return it;
 }
 
 template<typename Key, typename Info>
