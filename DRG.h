@@ -66,7 +66,7 @@ public:
 
         bool is_null() const;
 
-        bool is_sentinel() const;
+        bool is_end() const;
 
 
         ~Iterator();
@@ -234,7 +234,8 @@ bool DRG<Key, Info>::Iterator::is_null() const {
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::Iterator::is_sentinel() const {
+bool DRG<Key, Info>::Iterator::is_end() const {
+    if (pointer == nullptr) return false;
     return pointer == sentinel;
 }
 
