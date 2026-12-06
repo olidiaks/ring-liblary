@@ -310,7 +310,8 @@ Key &DRG<Key, Info>::get_key(const Iterator &it) const {
     if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from different DRG");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from the end iterator.");
 
-    return it.pointer->key;
+    Node *tmp = static_cast<Node *>(it.pointer);
+    return tmp->key;
 }
 
 template<typename Key, typename Info>
