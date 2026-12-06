@@ -260,12 +260,12 @@ DRG<Key, Info>::Iterator::~Iterator() {
 
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
-    return Iterator(&sentinel);
+    return Iterator(&sentinel, &sentinel);
 }
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
-    Iterator it(sentinel.next);
+    Iterator it(sentinel.next, &sentinel);
     return it;
 }
 
