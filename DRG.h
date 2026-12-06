@@ -62,6 +62,8 @@ public:
 
         bool is_null() const;
 
+        bool is_sentinel() const;
+
 
         ~Iterator();
     };
@@ -213,6 +215,11 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-=(int n) {
 template<typename Key, typename Info>
 bool DRG<Key, Info>::Iterator::is_null() const {
     return pointer == nullptr;
+}
+
+template<typename Key, typename Info>
+bool DRG<Key, Info>::Iterator::is_sentinel() const {
+    return pointer == &sentinel;
 }
 
 template<typename Key, typename Info>
