@@ -201,7 +201,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
 
 template<typename Key, typename Info>
 void DRG<Key, Info>::insert(const Iterator &it, Key key, Info info) {
-    Node newNode = new Node;
+    Node *newNode = new Node;
     newNode.key = key;
     newNode.info = info;
     newNode.next = it.pointer->next;
