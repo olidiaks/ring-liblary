@@ -70,11 +70,12 @@ public:
 
     bool insert(const Iterator &it, const Key &key, const Info &info);
 
-    bool insert(const Key &key, const Info &info);
+    void insert(const Key &key, const Info &info);
 
     bool remove(Iterator it);
 
     bool remove();
+
 
     ~DRG();
 };
@@ -240,9 +241,9 @@ bool DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::insert(const Key &key, const Info &info) {
+void DRG<Key, Info>::insert(const Key &key, const Info &info) {
     Iterator it = end();
-    return insert(--it, key, info);
+    insert(--it, key, info);
 }
 
 template<typename Key, typename Info>
