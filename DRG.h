@@ -127,15 +127,15 @@ bool DRG<Key, Info>::Iterator::operator!=(const Iterator &other) const {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++() {
-    Iterator it(*this);
     pointer = pointer->next;
-    return it;
+    return *this;
 }
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
+    Iterator it(*this);
     pointer = pointer->next;
-    return *this;
+    return it;
 }
 
 template<typename Key, typename Info>
@@ -157,15 +157,15 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--() {
-    Iterator it(*this);
     pointer = pointer->prev;
-    return it;
+    return *this;
 }
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
+    Iterator it(*this);
     pointer = pointer->prev;
-    return *this;
+    return it;
 }
 
 template<typename Key, typename Info>
@@ -206,12 +206,11 @@ void DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info
     Node *newNode = new Node();
     newNode->key = key;
     newNode->info = info;
-    if (it.pointer == &sentinel) {
-        sentinel.prev = newNode;
-    }
-    newNode->next = it.pointer->next;
     newNode->prev = it.pointer;
-    it.pointer->next = newNode;
+    newNode->next = it.pointer->next;
+
+    newNode->prev->next = newNode;
+    newNode->next->prev = newNode;
 }
 
 template<typename Key, typename Info>
