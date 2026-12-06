@@ -39,4 +39,5 @@ When the user asks to write unit tests for a specific function or method, follow
   fix bugs or syntax errors.
 - **Report bugs found**: If you notice any bugs, syntax errors, undefined behavior, or logic mistakes in the user's
   implementation while writing tests, list them clearly in your final response without modifying the implementation.
+- **Never use `EXPECT_EQ`**: Use `EXPECT_TRUE` with `operator==` (e.g., `EXPECT_TRUE(a == b)`) instead of `EXPECT_EQ` (and `EXPECT_FALSE(a == b)` / `EXPECT_TRUE(a != b)` instead of `EXPECT_NE`), because `EXPECT_EQ` does not work well with custom pointer-linked objects.
 - **Keep responses concise**: Minimize unnecessary explanation to save tokens.
