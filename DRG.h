@@ -241,7 +241,7 @@ bool DRG<Key, Info>::insert(const Key &key, const Info &info) {
 
 template<typename Key, typename Info>
 bool DRG<Key, Info>::remove(const Iterator &it) {
-    if (it.pointer == &sentinel) {
+    if (it.pointer == nullptr && it.pointer == &sentinel) {
         return false;
     }
     BaseNode *prev = it.pointer->prev;
