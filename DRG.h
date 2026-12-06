@@ -255,6 +255,7 @@ bool DRG<Key, Info>::Iterator::is_end() const {
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator::~Iterator() {
     pointer = nullptr;
+    sentinel = nullptr;
 }
 
 template<typename Key, typename Info>
