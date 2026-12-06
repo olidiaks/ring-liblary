@@ -220,7 +220,7 @@ DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
     Iterator it(sentinel.next);
-    return ++it;
+    return it;
 }
 
 template<typename Key, typename Info>
@@ -247,15 +247,17 @@ bool DRG<Key, Info>::insert(const Key &key, const Info &info) {
 
 template<typename Key, typename Info>
 bool DRG<Key, Info>::remove(Iterator it) {
-    if (it.pointer == nullptr && it.pointer == &sentinel) {
+    BaseNode *ptr = it.pointer;
+    if (it.pointer == nullptr || it.pointer == &sentinel) {
         return false;
     }
-    BaseNode *prev = it.pointer->prev;
-    BaseNode *next = it.pointer->next;
+    BaseNode *prev = ptr->prev;
+    BaseNode *next = ptr->next;
     prev->next = next;
     next->prev = prev;
-    delete it.pointer;
     it.pointer = nullptr;
+    Node *tmp = static_cast<Node *>(ptr);
+    delete tmp;
     return true;
 }
 
