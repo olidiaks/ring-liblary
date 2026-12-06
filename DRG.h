@@ -226,9 +226,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
 
 template<typename Key, typename Info>
 bool DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
-    if (it.pointer == nullptr) {
-        return false;
-    }
+    if (it.pointer == nullptr) return false;
     Node *newNode = new Node();
     newNode->key = key;
     newNode->info = info;
