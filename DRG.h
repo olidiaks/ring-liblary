@@ -224,9 +224,9 @@ template<typename Key, typename Info>
 DRG<Key, Info>::~DRG() {
     BaseNode *ptr = sentinel.next;
     while (ptr != &sentinel) {
-        BaseNode *tmp = ptr;
-        delete tmp;
+        Node *temp = static_cast<Node *>(ptr);
         ptr = ptr->next;
+        delete temp;
     }
 }
 
