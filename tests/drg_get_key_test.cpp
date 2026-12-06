@@ -13,6 +13,18 @@ TEST(DRGGetKeyTest, ReturnsKeyForValidIterator) {
     EXPECT_TRUE(list.get_key(it) == 42);
 }
 
+TEST(DRGGetKeyTest, ReturnsMutableReferenceToKey) {
+    DRG<int, int> list;
+    list.insert(42, 100);
+    auto it = list.end();
+    --it;
+
+    int &key = list.get_key(it);
+    key = 84;
+
+    EXPECT_TRUE(list.get_key(it) == 84);
+}
+
 TEST(DRGGetKeyTest, ThrowsForNullIterator) {
     DRG<int, int> list;
     DRG<int, int>::Iterator it;
