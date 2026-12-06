@@ -138,14 +138,16 @@ bool DRG<Key, Info>::Iterator::operator!=(const Iterator &other) const {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++() {
-    if (pointer == nullptr) throw nullptr;
+    if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator++: cannot increment a null iterator.");
     pointer = pointer->next;
     return *this;
 }
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
-    if (pointer == nullptr) throw nullptr;
+    if (pointer == nullptr)
+        throw
+                std::out_of_range("DRG::Iterator::operator++(int): cannot increment a null iterator.");
     Iterator it(*this);
     pointer = pointer->next;
     return it;
@@ -153,7 +155,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) const {
-    if (pointer == nullptr) throw nullptr;
+    if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator+: cannot advance a null iterator.");
     if (n < 0) {
         return *this - (n * -1);
     }
@@ -166,7 +168,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) con
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
-    if (pointer == nullptr) throw nullptr;
+    if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator+=: cannot advance a null iterator.");
     if (n < 0) {
         return *this -= (n * -1);
     }
@@ -178,14 +180,16 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--() {
-    if (pointer == nullptr) throw nullptr;
+    if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator--: cannot decrement a null iterator.");
     pointer = pointer->prev;
     return *this;
 }
 
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
-    if (pointer == nullptr) throw nullptr;
+    if (pointer == nullptr)
+        throw
+                std::out_of_range("DRG::Iterator::operator--(int): cannot decrement a null iterator.");
     Iterator it(*this);
     pointer = pointer->prev;
     return it;
