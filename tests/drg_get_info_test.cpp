@@ -8,7 +8,12 @@ TEST(DRGGetInfoTest, ThrowsForNullIterator) {
     DRG<int, int> drg;
     DRG<int, int>::Iterator iterator;
 
-    EXPECT_THROW(drg.get_info(iterator), std::out_of_range);
+    try {
+        drg.get_info(iterator);
+        FAIL() << "Expected get_info to reject a null iterator";
+    } catch (const std::out_of_range &error) {
+        EXPECT_STREQ(error.what(), "DRG::get_info: cannot retrieve a info from a null iterator.");
+    }
 }
 
 TEST(DRGGetInfoTest, ReportsEndIterator) {

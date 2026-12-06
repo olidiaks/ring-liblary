@@ -19,7 +19,12 @@ TEST(DRGSetKeyTest, ThrowsForNullIterator) {
     DRG<int, int> drg;
     DRG<int, int>::Iterator iterator;
 
-    EXPECT_THROW(drg.set_key(iterator, 1), std::out_of_range);
+    try {
+        drg.set_key(iterator, 1);
+        FAIL() << "Expected set_key to reject a null iterator";
+    } catch (const std::out_of_range &error) {
+        EXPECT_STREQ(error.what(), "DRG::get_info: cannot set a key into a null iterator.");
+    }
 }
 
 TEST(DRGSetKeyTest, ThrowsForEndIterator) {

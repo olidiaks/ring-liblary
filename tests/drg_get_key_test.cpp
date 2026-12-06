@@ -29,7 +29,12 @@ TEST(DRGGetKeyTest, ThrowsForNullIterator) {
     DRG<int, int> list;
     DRG<int, int>::Iterator it;
 
-    EXPECT_THROW(list.get_key(it), std::out_of_range);
+    try {
+        list.get_key(it);
+        FAIL() << "Expected get_key to reject a null iterator";
+    } catch (const std::out_of_range &error) {
+        EXPECT_STREQ(error.what(), "DRG::get_key: cannot retrieve a key from a null iterator.");
+    }
 }
 
 TEST(DRGGetKeyTest, ThrowsForEndIterator) {
