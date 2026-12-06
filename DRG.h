@@ -72,7 +72,7 @@ public:
 
     bool insert(const Key &key, const Info &info);
 
-    bool remove(const Iterator &it);
+    bool remove(Iterator &it);
 
     bool remove();
 
@@ -240,7 +240,7 @@ bool DRG<Key, Info>::insert(const Key &key, const Info &info) {
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::remove(const Iterator &it) {
+bool DRG<Key, Info>::remove(Iterator &it) {
     if (it.pointer == nullptr && it.pointer == &sentinel) {
         return false;
     }
