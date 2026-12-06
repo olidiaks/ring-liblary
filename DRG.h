@@ -60,6 +60,9 @@ public:
 
         Iterator operator-=(int n);
 
+        bool is_null() const;
+
+
         ~Iterator();
     };
 
@@ -75,7 +78,6 @@ public:
     bool remove(Iterator it);
 
     bool remove();
-
 
     ~DRG();
 };
@@ -206,6 +208,11 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-=(int n) {
         pointer = pointer->prev;
     }
     return *this;
+}
+
+template<typename Key, typename Info>
+bool DRG<Key, Info>::Iterator::is_null() const {
+    return pointer == nullptr;
 }
 
 template<typename Key, typename Info>
