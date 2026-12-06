@@ -81,6 +81,8 @@ public:
 
     bool remove();
 
+    Key &get_key(const Iterator &it) const;
+
     ~DRG();
 };
 
@@ -278,6 +280,14 @@ template<typename Key, typename Info>
 bool DRG<Key, Info>::remove() {
     Iterator it = end();
     return remove(--it);
+}
+
+template<typename Key, typename Info>
+Key &DRG<Key, Info>::get_key(const Iterator &it) const {
+    if (it.pointer == nullptr) throw std::out_of_range("DRG::get_key: cannot retrieve a key from a null iterator.");
+    if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from the end iterator.");
+
+    return it.pointer->key;
 }
 
 template<typename Key, typename Info>
