@@ -313,7 +313,7 @@ bool DRG<Key, Info>::remove() {
 
 template<typename Key, typename Info>
 Key &DRG<Key, Info>::get_key(const Iterator &it) const {
-    if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from different DRG");
+    if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_key: cannot retrieve a key from a null iterator.");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from the end iterator.");
 
@@ -323,7 +323,7 @@ Key &DRG<Key, Info>::get_key(const Iterator &it) const {
 
 template<typename Key, typename Info>
 Info &DRG<Key, Info>::get_info(const Iterator &it) const {
-    if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_info: cannot retrieve a info from different DRG");
+    if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_info: cannot retrieve a info from different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot retrieve a info from a null iterator.");
     if (it.pointer == &sentinel) throw
             std::out_of_range("DRG::get_info: cannot retrieve a info from the end iterator.");
@@ -334,7 +334,7 @@ Info &DRG<Key, Info>::get_info(const Iterator &it) const {
 
 template<typename Key, typename Info>
 void DRG<Key, Info>::set_key(const Iterator &it, const Key &key) {
-    if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_info: cannot set a key into different DRG");
+    if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_info: cannot set a key into different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot set a key into a null iterator.");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_info: cannot set a key into the end iterator.");
 
@@ -344,7 +344,7 @@ void DRG<Key, Info>::set_key(const Iterator &it, const Key &key) {
 
 template<typename Key, typename Info>
 void DRG<Key, Info>::set_info(const Iterator &it, const Info &info) {
-    if (it.sentinel == &sentinel) throw std::out_of_range("DRG::get_info: cannot set a info into different DRG");
+    if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_info: cannot set a info into different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot set a info into a null iterator.");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_info: cannot set a info into the end iterator.");
 
