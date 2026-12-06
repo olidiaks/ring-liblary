@@ -68,9 +68,9 @@ public:
 
     Iterator begin();
 
-    void insert(const Iterator &it, const Key &key, const Info &info);
+    bool insert(const Iterator &it, const Key &key, const Info &info);
 
-    void insert(const Key &key, const Info &info);
+    bool insert(const Key &key, const Info &info);
 
     bool remove(const Iterator &it);
 
@@ -218,8 +218,10 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
 }
 
 template<typename Key, typename Info>
-void DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
-    if
+bool DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
+    if (it.pointer == nullptr) {
+        return false;
+    }
     Node *newNode = new Node();
     newNode->key = key;
     newNode->info = info;
@@ -228,12 +230,13 @@ void DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info
 
     newNode->prev->next = newNode;
     newNode->next->prev = newNode;
+    return true;
 }
 
 template<typename Key, typename Info>
-void DRG<Key, Info>::insert(const Key &key, const Info &info) {
+bool DRG<Key, Info>::insert(const Key &key, const Info &info) {
     Iterator it = end();
-    insert(--it, key, info);
+    return insert(--it, key, info);
 }
 
 template<typename Key, typename Info>
