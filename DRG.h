@@ -214,7 +214,7 @@ DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
 template<typename Key, typename Info>
 typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
     Iterator it(sentinel.next);
-    return it++;
+    return ++it;
 }
 
 template<typename Key, typename Info>
