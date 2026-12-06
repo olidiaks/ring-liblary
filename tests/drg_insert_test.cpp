@@ -12,9 +12,9 @@ TEST(DRGInsertTest, InsertsIntoEmptyList) {
 
     auto current = list.end();
     current++;
-    EXPECT_NE(current, list.end());
+    EXPECT_FALSE(current == list.end());
     current++;
-    EXPECT_EQ(current, list.end());
+    EXPECT_TRUE(current == list.end());
 }
 
 TEST(DRGInsertTest, InsertsAfterGivenIterator) {
@@ -27,9 +27,9 @@ TEST(DRGInsertTest, InsertsAfterGivenIterator) {
 
     auto current = list.end();
     current++;
-    EXPECT_NE(current, list.end());
+    EXPECT_FALSE(current == list.end());
     current++;
-    EXPECT_NE(current, list.end());
+    EXPECT_FALSE(current == list.end());
     current++;
-    EXPECT_EQ(current, list.end());
+    EXPECT_TRUE(current == list.end());
 }
