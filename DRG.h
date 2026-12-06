@@ -308,7 +308,8 @@ bool DRG<Key, Info>::remove(Iterator &it) {
 template<typename Key, typename Info>
 bool DRG<Key, Info>::remove() {
     Iterator it = end();
-    return remove(--it);
+    --it;
+    return remove(it);
 }
 
 template<typename Key, typename Info>
