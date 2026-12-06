@@ -9,6 +9,6 @@ TEST(DRGIteratorPostfixDecrementTest, DecrementingEndOfEmptyListReturnsOriginalP
 
     auto returned = iterator--;
 
-    EXPECT_EQ(returned, original);
-    EXPECT_EQ(iterator, drg.end());
+    EXPECT_TRUE(returned == original);
+    EXPECT_TRUE(iterator == drg.end());
 }
