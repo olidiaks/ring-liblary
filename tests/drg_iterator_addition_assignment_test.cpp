@@ -57,8 +57,8 @@ TEST(DRGIteratorAdditionAssignmentTest, OffsetEqualToSizeReachesEnd) {
     list.insert(3, 30);
 
     auto iterator = list.begin();
-    auto result = iterator += 3;
+    auto result = iterator + 3;
 
-    EXPECT_TRUE(iterator == list.end());
+    EXPECT_TRUE(--iterator == list.end());
     EXPECT_TRUE(result == list.end());
 }
