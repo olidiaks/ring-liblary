@@ -11,9 +11,9 @@ TEST(DRGInsertKeyInfoTest, InsertsSingleElementIntoEmptyList) {
 
     auto current = list.end();
     current++;
-    EXPECT_NE(current, list.end());
+    EXPECT_FALSE(current == list.end());
     current++;
-    EXPECT_EQ(current, list.end());
+    EXPECT_TRUE(current == list.end());
 }
 
 TEST(DRGInsertKeyInfoTest, AppendsElementsInInsertionOrder) {
@@ -32,11 +32,11 @@ TEST(DRGInsertKeyInfoTest, AppendsElementsInInsertionOrder) {
 
     auto current = list.end();
     current++;
-    EXPECT_EQ(current, first);
+    EXPECT_TRUE(current == first);
     current++;
-    EXPECT_EQ(current, second);
+    EXPECT_TRUE(current == second);
     current++;
-    EXPECT_EQ(current, third);
+    EXPECT_TRUE(current == third);
     current++;
-    EXPECT_EQ(current, list.end());
+    EXPECT_TRUE(current == list.end());
 }
