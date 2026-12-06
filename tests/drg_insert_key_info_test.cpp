@@ -20,7 +20,7 @@ TEST(DRGInsertKeyInfoTest, AppendsElementsInInsertionOrder) {
     DRG<int, std::string> list;
     list.insert(1, "one");
     auto first = list.end();
-    first++;
+    first--;
 
     list.insert(2, "two");
     auto second = list.end();
