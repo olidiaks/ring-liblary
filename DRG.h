@@ -44,15 +44,15 @@ public:
 
         Iterator operator=(Iterator &&other) noexcept;
 
-        bool operator==(const Iterator &other) const;
+        [[nodiscard]] bool operator==(const Iterator &other) const;
 
-        bool operator!=(const Iterator &other) const;
+        [[nodiscard]] bool operator!=(const Iterator &other) const;
 
         Iterator operator++();
 
         Iterator operator++(int);
 
-        Iterator operator+(int n) const;
+        [[nodiscard]] Iterator operator+(int n) const;
 
         Iterator operator+=(int n);
 
@@ -60,23 +60,23 @@ public:
 
         Iterator operator--(int);
 
-        Iterator operator-(int n) const;
+        [[nodiscard]] Iterator operator-(int n) const;
 
         Iterator operator-=(int n);
 
-        bool is_null() const;
+        [[nodiscard]] bool is_null() const;
 
-        bool is_begin() const;
+        [[nodiscard]] bool is_begin() const;
 
-        bool is_end() const;
+        [[nodiscard]] bool is_end() const;
 
         ~Iterator();
     };
 
 
-    Iterator end();
+    [[nodiscard]] Iterator begin() const;
 
-    Iterator begin();
+    [[nodiscard]] Iterator end() const;
 
     bool insert(const Iterator &it, const Key &key, const Info &info);
 
@@ -86,9 +86,9 @@ public:
 
     bool remove();
 
-    Key &get_key(const Iterator &it) const;
+    [[nodiscard]] Key &get_key(const Iterator &it) const;
 
-    Info &get_info(const Iterator &it) const;
+    [[nodiscard]] Info &get_info(const Iterator &it) const;
 
     void set_key(const Iterator &it, const Key &key);
 
@@ -259,12 +259,12 @@ DRG<Key, Info>::Iterator::~Iterator() {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator DRG<Key, Info>::end() {
+DRG<Key, Info>::Iterator DRG<Key, Info>::end() const {
     return Iterator(&sentinel, &sentinel);
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() {
+typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() const {
     Iterator it(sentinel.next, &sentinel);
     return it;
 }
