@@ -14,7 +14,7 @@ TEST(DRGGetInfoTest, ThrowsForNullIterator) {
     drg.remove(iterator);
 
     try {
-        drg.get_info(iterator);
+        auto tmp = drg.get_info(iterator);
         FAIL() << "Expected get_info to reject a null iterator";
     } catch (const std::out_of_range &error) {
         EXPECT_STREQ(error.what(), "DRG::get_info: cannot retrieve a info from a null iterator.");
