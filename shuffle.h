@@ -28,7 +28,7 @@ DRG<Key, Info> Shuffle(const DRG<Key, Info> &first, int start1, int step1, bool 
                           (coin
                                ? first.get_info(first_iter)
                                : second.get_info(second_iter)));
-            coin ? ++first_iter : ++second_iter;
+            coin ? (direction1 ? --first_iter : ++first_iter) : (direction2 ? --second_iter : ++second_iter);
         }
     }
     return result;
