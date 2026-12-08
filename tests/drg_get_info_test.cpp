@@ -26,7 +26,7 @@ TEST(DRGGetInfoTest, ReportsEndIterator) {
     auto iterator = drg.end();
 
     try {
-        drg.get_info(iterator);
+        auto tmp = drg.get_info(iterator);
         FAIL() << "Expected get_info to reject the end iterator";
     } catch (const std::out_of_range &error) {
         EXPECT_STREQ(error.what(), "DRG::get_info: cannot retrieve a info from the end iterator.");

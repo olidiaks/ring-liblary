@@ -35,7 +35,7 @@ TEST(DRGGetKeyTest, ThrowsForNullIterator) {
     drg.remove(iterator);
 
     try {
-        drg.get_key(iterator);
+        auto tmp = drg.get_key(iterator);
         FAIL() << "Expected get_key to reject a null iterator";
     } catch (const std::out_of_range &error) {
         EXPECT_STREQ(error.what(), "DRG::get_key: cannot retrieve a key from a null iterator.");
