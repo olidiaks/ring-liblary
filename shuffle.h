@@ -20,15 +20,25 @@ DRG<Key, Info> Shuffle(const DRG<Key, Info> &first, int start1, int step1, bool 
     first_iter += start1;
     second_iter += start2;
 
+    auto advance_iterator = [](auto &iterator, bool forward) {
+        if (forward) {
+            ++iterator;
+            if (iterator.is_end()) ++iterator;
+        } else {
+            --iterator;
+            if (iterator.is_end()) --iterator;
+        }
+    };
+
     for (int i = 0, coin = 1; i < length; coin = !coin) {
-        for (int j = 0; (j < coin ? step1 : step2) && i < length; ++i, ++j) {
+        for (int j = 0; j < (coin ? step1 : step2) && i < length; ++i, ++j) {
             result.insert((coin
                                ? first.get_key(first_iter)
                                : second.get_key(second_iter)),
                           (coin
                                ? first.get_info(first_iter)
                                : second.get_info(second_iter)));
-            coin ? (direction1 ? --first_iter : ++first_iter) : (direction2 ? --second_iter : ++second_iter);
+            coin ? advance_iterator(first_iter, direction1) : advance_iterator(second_iter, direction2);
         }
     }
     return result;

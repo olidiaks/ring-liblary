@@ -33,6 +33,8 @@ public:
 
         Iterator(BaseNode *pointer, BaseNode *sentinel);
 
+        constexpr Iterator(const BaseNode *pointer, const BaseNode *sentinel);
+
     public:
         Iterator();
 
@@ -113,6 +115,11 @@ DRG<Key, Info>::Iterator::Iterator() : pointer(nullptr), sentinel(nullptr) {
 
 template<typename Key, typename Info>
 DRG<Key, Info>::Iterator::Iterator(BaseNode *pointer, BaseNode *sentinel) : pointer(pointer), sentinel(sentinel) {
+}
+
+template<typename Key, typename Info>
+constexpr DRG<Key, Info>::Iterator::Iterator(const BaseNode *pointer, const BaseNode *sentinel)
+    : pointer(const_cast<BaseNode *>(pointer)), sentinel(const_cast<BaseNode *>(sentinel)) {
 }
 
 template<typename Key, typename Info>
