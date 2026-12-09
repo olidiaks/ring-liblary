@@ -2,11 +2,11 @@
 
 #include <utility>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorCopyOperationsTest, CopyConstructorCopiesIterator) {
-    using Iterator = DRG<int, int>::Iterator;
-    DRG<int, int> drg;
+    using Iterator = DRL<int, int>::Iterator;
+    DRL<int, int> drg;
     Iterator source = drg.begin();
     Iterator copy(source);
 
@@ -14,8 +14,8 @@ TEST(DRGIteratorCopyOperationsTest, CopyConstructorCopiesIterator) {
 }
 
 TEST(DRGIteratorCopyOperationsTest, CopyAssignmentCopiesIterator) {
-    using Iterator = DRG<int, int>::Iterator;
-    DRG<int, int> drg;
+    using Iterator = DRL<int, int>::Iterator;
+    DRL<int, int> drg;
     Iterator source = drg.begin();
     Iterator destination = drg.end();
 
@@ -25,8 +25,8 @@ TEST(DRGIteratorCopyOperationsTest, CopyAssignmentCopiesIterator) {
 }
 
 TEST(DRGIteratorCopyOperationsTest, MoveAssignmentCopiesIterator) {
-    using Iterator = DRG<int, int>::Iterator;
-    DRG<int, int> drg;
+    using Iterator = DRL<int, int>::Iterator;
+    DRL<int, int> drg;
     Iterator source = drg.begin();
     Iterator destination = drg.end();
 

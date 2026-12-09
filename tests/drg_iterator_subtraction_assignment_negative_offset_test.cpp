@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorSubtractionAssignmentNegativeOffsetTest, NegativeOffsetMovesIteratorForward) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
     list.insert(2, 20);
     list.insert(3, 30);

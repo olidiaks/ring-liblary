@@ -1,11 +1,11 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 #include <string>
 
 TEST(DRGInsertTest, InsertsIntoEmptyList) {
-    DRG<int, std::string> list;
+    DRL<int, std::string> list;
     auto end = list.end();
 
     list.insert(end, 1, "one");
@@ -18,7 +18,7 @@ TEST(DRGInsertTest, InsertsIntoEmptyList) {
 }
 
 TEST(DRGInsertTest, InsertsAfterGivenIterator) {
-    DRG<int, std::string> list;
+    DRL<int, std::string> list;
     auto position = list.end();
 
     list.insert(position, 1, "one");

@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorConstructorTest, StoresContainerSentinelPointer) {
-    DRG<int, int> container;
+    DRL<int, int> container;
 
     auto end = container.end();
 
@@ -11,8 +11,8 @@ TEST(DRGIteratorConstructorTest, StoresContainerSentinelPointer) {
 }
 
 TEST(DRGIteratorConstructorTest, StoresDistinctPointersForDifferentContainers) {
-    DRG<int, int> first;
-    DRG<int, int> second;
+    DRL<int, int> first;
+    DRL<int, int> second;
 
     auto firstEnd = first.end();
     auto secondEnd = second.end();

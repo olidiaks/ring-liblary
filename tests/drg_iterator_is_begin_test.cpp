@@ -1,32 +1,32 @@
 #include <gtest/gtest.h>
 
 #define private public
-#include "../DRG.h"
+#include "../DRL.h"
 #undef private
 
 TEST(DRGIteratorIsBeginTest, ReturnsFalseForDefaultIterator) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     EXPECT_FALSE(iterator.is_begin());
 }
 
 TEST(DRGIteratorIsBeginTest, ReturnsFalseWhenSentinelIsNull) {
-    DRG<int, int> list;
-    DRG<int, int>::Iterator iterator(&list.sentinel, nullptr);
+    DRL<int, int> list;
+    DRL<int, int>::Iterator iterator(&list.sentinel, nullptr);
 
     EXPECT_FALSE(iterator.is_begin());
 }
 
 TEST(DRGIteratorIsBeginTest, ReturnsTrueForBeginOfEmptyList) {
-    DRG<int, int> list;
-    DRG<int, int>::Iterator iterator(&list.sentinel, &list.sentinel);
+    DRL<int, int> list;
+    DRL<int, int>::Iterator iterator(&list.sentinel, &list.sentinel);
 
     EXPECT_TRUE(iterator.is_begin());
 }
 
 TEST(DRGIteratorIsBeginTest, IdentifiesFirstElementOnly) {
-    DRG<int, int> list;
-    using Iterator = DRG<int, int>::Iterator;
+    DRL<int, int> list;
+    using Iterator = DRL<int, int>::Iterator;
     Iterator sentinel_iterator(&list.sentinel, &list.sentinel);
     ASSERT_TRUE(list.insert(sentinel_iterator, 1, 10));
 

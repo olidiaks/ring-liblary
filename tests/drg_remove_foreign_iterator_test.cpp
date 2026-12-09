@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGRemoveForeignIteratorTest, RejectsIteratorFromDifferentListWithoutRemovingEitherElement) {
-    DRG<int, int> list;
-    DRG<int, int> otherList;
+    DRL<int, int> list;
+    DRL<int, int> otherList;
     list.insert(1, 10);
     otherList.insert(2, 20);
     auto foreignIterator = otherList.end();

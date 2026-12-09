@@ -7,14 +7,14 @@
 
 #include <iostream>
 
-#include "DRG.h"
+#include "DRL.h"
 
 
 template<typename Key, typename Info>
-DRG<Key, Info> Shuffle(const DRG<Key, Info> &first, int start1, int step1, bool direction1,
-                       const DRG<Key, Info> &second, int start2, int step2, bool direction2,
+DRL<Key, Info> Shuffle(const DRL<Key, Info> &first, int start1, int step1, bool direction1,
+                       const DRL<Key, Info> &second, int start2, int step2, bool direction2,
                        int length) {
-    DRG<Key, Info> result;
+    DRL<Key, Info> result;
     auto first_iter = first.begin();
     auto second_iter = second.begin();
     first_iter += start1;

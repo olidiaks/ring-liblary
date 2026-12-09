@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorSubtractionTest, SubtractsPositiveOffset) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
     drg.insert(1, 10);
     drg.insert(2, 20);
     drg.insert(3, 30);
@@ -16,7 +16,7 @@ TEST(DRGIteratorSubtractionTest, SubtractsPositiveOffset) {
 }
 
 TEST(DRGIteratorSubtractionTest, SubtractsZeroOffset) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
     drg.insert(1, 10);
 
     auto start = drg.begin();
@@ -26,7 +26,7 @@ TEST(DRGIteratorSubtractionTest, SubtractsZeroOffset) {
 }
 
 TEST(DRGIteratorSubtractionTest, NegativeOffsetAdvancesIterator) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
     drg.insert(1, 10);
     drg.insert(2, 20);
     drg.insert(3, 30);

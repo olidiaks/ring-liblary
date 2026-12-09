@@ -1,16 +1,16 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorIsSentinelTest, EmptyListIteratorsPointToSentinel) {
-    DRG<int, int> list;
+    DRL<int, int> list;
 
     EXPECT_TRUE(list.end().is_end());
     EXPECT_TRUE(list.begin().is_end());
 }
 
 TEST(DRGIteratorIsSentinelTest, IteratorToElementDoesNotPointToSentinel) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
 
     EXPECT_FALSE(list.begin().is_end());

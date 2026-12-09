@@ -2,11 +2,11 @@
 
 #include <utility>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorMoveAssignmentTest, AssignsSourcePositionToDestination) {
-    DRG<int, int> sourceContainer;
-    DRG<int, int> destinationContainer;
+    DRL<int, int> sourceContainer;
+    DRL<int, int> destinationContainer;
     auto source = sourceContainer.end();
     auto destination = destinationContainer.end();
     auto expected = source;

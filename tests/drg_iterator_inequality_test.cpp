@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorInequalityTest, EmptyContainerBeginAndEndAreNotUnequal) {
-    DRG<int, int> container;
+    DRL<int, int> container;
     auto begin = container.begin();
     auto end = container.end();
 
@@ -11,8 +11,8 @@ TEST(DRGIteratorInequalityTest, EmptyContainerBeginAndEndAreNotUnequal) {
 }
 
 TEST(DRGIteratorInequalityTest, IteratorsFromDistinctContainersAreUnequal) {
-    DRG<int, int> first_container;
-    DRG<int, int> second_container;
+    DRL<int, int> first_container;
+    DRL<int, int> second_container;
     auto first = first_container.begin();
     auto second = second_container.begin();
 

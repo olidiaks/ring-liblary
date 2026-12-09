@@ -2,10 +2,10 @@
 
 #include <stdexcept>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGGetInfoTest, ThrowsForNullIterator) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
 
     drg.insert(1, 1);
 
@@ -22,7 +22,7 @@ TEST(DRGGetInfoTest, ThrowsForNullIterator) {
 }
 
 TEST(DRGGetInfoTest, ReportsEndIterator) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
     auto iterator = drg.end();
 
     try {

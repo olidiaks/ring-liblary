@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorIncrementTest, PrefixIncrementOnEmptyListStaysAtEnd) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     auto iterator = list.begin();
     const auto end = list.end();
 
@@ -14,7 +14,7 @@ TEST(DRGIteratorIncrementTest, PrefixIncrementOnEmptyListStaysAtEnd) {
 }
 
 TEST(DRGIteratorIncrementTest, RepeatedPrefixIncrementOnEmptyListStaysAtEnd) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     auto iterator = list.end();
     const auto end = list.end();
 

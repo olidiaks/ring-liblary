@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorAdditionTest, ZeroOffsetReturnsSamePosition) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
 
     auto start = list.begin();
@@ -13,7 +13,7 @@ TEST(DRGIteratorAdditionTest, ZeroOffsetReturnsSamePosition) {
 }
 
 TEST(DRGIteratorAdditionTest, AdvancesByMultipleNodesWithoutChangingOriginal) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
     list.insert(2, 20);
     list.insert(3, 30);
@@ -30,7 +30,7 @@ TEST(DRGIteratorAdditionTest, AdvancesByMultipleNodesWithoutChangingOriginal) {
 }
 
 TEST(DRGIteratorAdditionTest, AdvancingByListSizeReturnsEnd) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
     list.insert(2, 20);
     list.insert(3, 30);

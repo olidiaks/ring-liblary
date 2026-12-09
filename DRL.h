@@ -6,7 +6,7 @@
 #define LAB2_DRG_H
 
 template<typename Key, typename Info>
-class DRG {
+class DRL {
 private:
     struct BaseNode {
         BaseNode *prev;
@@ -21,13 +21,13 @@ private:
     BaseNode sentinel;
 
 public:
-    DRG();
+    DRL();
 
     class Iterator {
     private:
         BaseNode *sentinel;
         BaseNode *pointer;
-        friend DRG<Key, Info>;
+        friend DRL<Key, Info>;
 
         Iterator(BaseNode *sentinel);
 
@@ -96,42 +96,42 @@ public:
 
     void set_info(const Iterator &it, const Info &info);
 
-    ~DRG();
+    ~DRL();
 };
 
 template<typename Key, typename Info>
-::DRG<Key, Info>::DRG() {
+::DRL<Key, Info>::DRL() {
     sentinel.next = &sentinel;
     sentinel.prev = &sentinel;
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(BaseNode *sentinel) : pointer(nullptr), sentinel(sentinel) {
+DRL<Key, Info>::Iterator::Iterator(BaseNode *sentinel) : pointer(nullptr), sentinel(sentinel) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator() : pointer(nullptr), sentinel(nullptr) {
+DRL<Key, Info>::Iterator::Iterator() : pointer(nullptr), sentinel(nullptr) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(BaseNode *pointer, BaseNode *sentinel) : pointer(pointer), sentinel(sentinel) {
+DRL<Key, Info>::Iterator::Iterator(BaseNode *pointer, BaseNode *sentinel) : pointer(pointer), sentinel(sentinel) {
 }
 
 template<typename Key, typename Info>
-constexpr DRG<Key, Info>::Iterator::Iterator(const BaseNode *pointer, const BaseNode *sentinel)
+constexpr DRL<Key, Info>::Iterator::Iterator(const BaseNode *pointer, const BaseNode *sentinel)
     : pointer(const_cast<BaseNode *>(pointer)), sentinel(const_cast<BaseNode *>(sentinel)) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(const Iterator &other) : pointer(other.pointer), sentinel(other.sentinel) {
+DRL<Key, Info>::Iterator::Iterator(const Iterator &other) : pointer(other.pointer), sentinel(other.sentinel) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::Iterator(Iterator &&other) noexcept : pointer(other.pointer), sentinel(other.sentinel) {
+DRL<Key, Info>::Iterator::Iterator(Iterator &&other) noexcept : pointer(other.pointer), sentinel(other.sentinel) {
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(const Iterator &other) {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator=(const Iterator &other) {
     if (this == &other) {
         return *this;
     }
@@ -141,7 +141,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(const Iter
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(Iterator &&other) noexcept {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator=(Iterator &&other) noexcept {
     if (this == &other) {
         return *this;
     }
@@ -151,24 +151,24 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator=(Iterator &
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::Iterator::operator==(const Iterator &other) const {
+bool DRL<Key, Info>::Iterator::operator==(const Iterator &other) const {
     return pointer == other.pointer && sentinel == other.sentinel;
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::Iterator::operator!=(const Iterator &other) const {
+bool DRL<Key, Info>::Iterator::operator!=(const Iterator &other) const {
     return !(*this == other);
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++() {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator++() {
     if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator++: cannot increment a null iterator.");
     pointer = pointer->next;
     return *this;
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator++(int) {
     if (pointer == nullptr)
         throw
                 std::out_of_range("DRG::Iterator::operator++(int): cannot increment a null iterator.");
@@ -178,7 +178,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator++(int) {
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) const {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator+(int n) const {
     if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator+: cannot advance a null iterator.");
     if (n < 0) {
         return *this - (n * -1);
@@ -191,7 +191,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+(int n) con
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator+=(int n) {
     if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator+=: cannot advance a null iterator.");
     if (n < 0) {
         return *this -= (n * -1);
@@ -203,14 +203,14 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator+=(int n) {
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--() {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator--() {
     if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator--: cannot decrement a null iterator.");
     pointer = pointer->prev;
     return *this;
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator--(int) {
     if (pointer == nullptr)
         throw
                 std::out_of_range("DRG::Iterator::operator--(int): cannot decrement a null iterator.");
@@ -220,7 +220,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator--(int) {
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-(int n) const {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator-(int n) const {
     if (n < 0) {
         return *this + (n * -1);
     }
@@ -232,7 +232,7 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-(int n) con
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-=(int n) {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator-=(int n) {
     if (n < 0) {
         return *this += (n * -1);
     }
@@ -243,41 +243,41 @@ typename DRG<Key, Info>::Iterator DRG<Key, Info>::Iterator::operator-=(int n) {
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::Iterator::is_null() const {
+bool DRL<Key, Info>::Iterator::is_null() const {
     return pointer == nullptr;
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::Iterator::is_begin() const {
+bool DRL<Key, Info>::Iterator::is_begin() const {
     if (pointer == nullptr || sentinel == nullptr) return false;
     return pointer == sentinel->next;
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::Iterator::is_end() const {
+bool DRL<Key, Info>::Iterator::is_end() const {
     if (pointer == nullptr) return false;
     return pointer == sentinel;
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator::~Iterator() {
+DRL<Key, Info>::Iterator::~Iterator() {
     pointer = nullptr;
     sentinel = nullptr;
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::Iterator DRG<Key, Info>::end() const {
+DRL<Key, Info>::Iterator DRL<Key, Info>::end() const {
     return Iterator(&sentinel, &sentinel);
 }
 
 template<typename Key, typename Info>
-typename DRG<Key, Info>::Iterator DRG<Key, Info>::begin() const {
+typename DRL<Key, Info>::Iterator DRL<Key, Info>::begin() const {
     Iterator it(sentinel.next, &sentinel);
     return it;
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
+bool DRL<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info) {
     if (it.pointer == nullptr || it.sentinel != &sentinel) return false;
     Node *newNode = new Node();
     newNode->key = key;
@@ -291,13 +291,13 @@ bool DRG<Key, Info>::insert(const Iterator &it, const Key &key, const Info &info
 }
 
 template<typename Key, typename Info>
-void DRG<Key, Info>::insert(const Key &key, const Info &info) {
+void DRL<Key, Info>::insert(const Key &key, const Info &info) {
     Iterator it = end();
     insert(--it, key, info);
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::remove(Iterator &it) {
+bool DRL<Key, Info>::remove(Iterator &it) {
     BaseNode *ptr = it.pointer;
     if (it.pointer == nullptr || it.pointer == &sentinel || it.sentinel != &sentinel) {
         return false;
@@ -313,14 +313,14 @@ bool DRG<Key, Info>::remove(Iterator &it) {
 }
 
 template<typename Key, typename Info>
-bool DRG<Key, Info>::remove() {
+bool DRL<Key, Info>::remove() {
     Iterator it = end();
     --it;
     return remove(it);
 }
 
 template<typename Key, typename Info>
-Key &DRG<Key, Info>::get_key(const Iterator &it) const {
+Key &DRL<Key, Info>::get_key(const Iterator &it) const {
     if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_key: cannot retrieve a key from a null iterator.");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_key: cannot retrieve a key from the end iterator.");
@@ -330,7 +330,7 @@ Key &DRG<Key, Info>::get_key(const Iterator &it) const {
 }
 
 template<typename Key, typename Info>
-Info &DRG<Key, Info>::get_info(const Iterator &it) const {
+Info &DRL<Key, Info>::get_info(const Iterator &it) const {
     if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_info: cannot retrieve a info from different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot retrieve a info from a null iterator.");
     if (it.pointer == &sentinel) throw
@@ -341,7 +341,7 @@ Info &DRG<Key, Info>::get_info(const Iterator &it) const {
 }
 
 template<typename Key, typename Info>
-void DRG<Key, Info>::set_key(const Iterator &it, const Key &key) {
+void DRL<Key, Info>::set_key(const Iterator &it, const Key &key) {
     if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_info: cannot set a key into different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot set a key into a null iterator.");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_info: cannot set a key into the end iterator.");
@@ -351,7 +351,7 @@ void DRG<Key, Info>::set_key(const Iterator &it, const Key &key) {
 }
 
 template<typename Key, typename Info>
-void DRG<Key, Info>::set_info(const Iterator &it, const Info &info) {
+void DRL<Key, Info>::set_info(const Iterator &it, const Info &info) {
     if (it.sentinel != &sentinel) throw std::out_of_range("DRG::get_info: cannot set a info into different DRG");
     if (it.pointer == nullptr) throw std::out_of_range("DRG::get_info: cannot set a info into a null iterator.");
     if (it.pointer == &sentinel) throw std::out_of_range("DRG::get_info: cannot set a info into the end iterator.");
@@ -361,7 +361,7 @@ void DRG<Key, Info>::set_info(const Iterator &it, const Info &info) {
 }
 
 template<typename Key, typename Info>
-DRG<Key, Info>::~DRG() {
+DRL<Key, Info>::~DRL() {
     BaseNode *ptr = sentinel.next;
     while (ptr != &sentinel) {
         Node *temp = static_cast<Node *>(ptr);

@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorPostfixIncrementTest, EmptyListIteratorRemainsAtEnd) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     auto iterator = list.begin();
     const auto end = list.end();
 

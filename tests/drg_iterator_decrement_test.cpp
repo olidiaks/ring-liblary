@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorDecrementTest, DecrementingEndOfEmptyListRemainsEnd) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
     auto iterator = drg.end();
 
     auto returned = --iterator;

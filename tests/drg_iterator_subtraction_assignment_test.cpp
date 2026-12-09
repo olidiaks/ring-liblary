@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorSubtractionAssignmentTest, PositiveOffsetOnEmptyListRemainsAtEnd) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     auto iterator = list.end();
 
     auto result = (iterator -= 3);
@@ -13,7 +13,7 @@ TEST(DRGIteratorSubtractionAssignmentTest, PositiveOffsetOnEmptyListRemainsAtEnd
 }
 
 TEST(DRGIteratorSubtractionAssignmentTest, ZeroOffsetLeavesIteratorUnchanged) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     auto iterator = list.end();
 
     iterator -= 0;
@@ -22,7 +22,7 @@ TEST(DRGIteratorSubtractionAssignmentTest, ZeroOffsetLeavesIteratorUnchanged) {
 }
 
 TEST(DRGIteratorSubtractionAssignmentTest, NegativeOffsetLeavesIteratorUnchanged) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     auto iterator = list.end();
 
     iterator -= -3;

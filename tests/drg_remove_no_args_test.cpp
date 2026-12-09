@@ -1,16 +1,16 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGRemoveNoArgsTest, ReturnsFalseForEmptyList) {
-    DRG<int, int> list;
+    DRL<int, int> list;
 
     EXPECT_FALSE(list.remove());
     EXPECT_TRUE(list.begin() == list.end());
 }
 
 TEST(DRGRemoveNoArgsTest, RemovesOnlyElement) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
 
     EXPECT_TRUE(list.remove());
@@ -18,7 +18,7 @@ TEST(DRGRemoveNoArgsTest, RemovesOnlyElement) {
 }
 
 TEST(DRGRemoveNoArgsTest, RemovesLastElement) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
     list.insert(2, 20);
     list.insert(3, 30);

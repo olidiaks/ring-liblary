@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGIteratorEqualityTest, IteratorsAtSamePositionCompareEqual) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
     auto iterator = drg.begin();
     auto copy = iterator;
 
@@ -11,8 +11,8 @@ TEST(DRGIteratorEqualityTest, IteratorsAtSamePositionCompareEqual) {
 }
 
 TEST(DRGIteratorEqualityTest, IteratorsFromDifferentContainersCompareUnequal) {
-    DRG<int, int> first;
-    DRG<int, int> second;
+    DRL<int, int> first;
+    DRL<int, int> second;
     auto firstIterator = first.begin();
     auto secondIterator = second.begin();
 

@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGRemoveTest, ReturnsFalseForEndIteratorOnEmptyList) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     auto end = list.end();
 
     EXPECT_FALSE(list.remove(end));
@@ -11,7 +11,7 @@ TEST(DRGRemoveTest, ReturnsFalseForEndIteratorOnEmptyList) {
 }
 
 TEST(DRGRemoveTest, RemovesOnlyElement) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
     auto element = list.begin();
 
@@ -20,7 +20,7 @@ TEST(DRGRemoveTest, RemovesOnlyElement) {
 }
 
 TEST(DRGRemoveTest, RemovesMiddleElementAndLinksNeighbors) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
     list.insert(2, 20);
     list.insert(3, 30);
@@ -40,7 +40,7 @@ TEST(DRGRemoveTest, RemovesMiddleElementAndLinksNeighbors) {
 }
 
 TEST(DRGRemoveTest, RemovesFirstAndLastElements) {
-    DRG<int, int> list;
+    DRL<int, int> list;
     list.insert(1, 10);
     list.insert(2, 20);
     list.insert(3, 30);

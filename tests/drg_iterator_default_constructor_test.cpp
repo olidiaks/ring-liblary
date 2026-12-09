@@ -1,11 +1,11 @@
 #include <gtest/gtest.h>
 
 #define private public
-#include "../DRG.h"
+#include "../DRL.h"
 #undef private
 
 TEST(DRGIteratorDefaultConstructorTest, InitializesPointerToNull) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     EXPECT_TRUE(iterator.is_null());
 }

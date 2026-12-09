@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGBeginTest, ReturnsIteratorForEmptyContainer) {
-    DRG<int, int> container;
+    DRL<int, int> container;
 
     EXPECT_NO_THROW(container.begin());
 }

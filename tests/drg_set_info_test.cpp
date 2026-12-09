@@ -3,10 +3,10 @@
 #include <stdexcept>
 #include <string>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGSetInfoTest, UpdatesInfoForValidIterator) {
-    DRG<int, std::string> drg;
+    DRL<int, std::string> drg;
     drg.insert(1, "initial");
     auto iterator = drg.begin();
 
@@ -16,7 +16,7 @@ TEST(DRGSetInfoTest, UpdatesInfoForValidIterator) {
 }
 
 TEST(DRGSetInfoTest, ThrowsForNullIterator) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
 
     drg.insert(1, 1);
 
@@ -33,7 +33,7 @@ TEST(DRGSetInfoTest, ThrowsForNullIterator) {
 }
 
 TEST(DRGSetInfoTest, ThrowsForEndIterator) {
-    DRG<int, int> drg;
+    DRL<int, int> drg;
     auto iterator = drg.end();
 
     try {
@@ -45,8 +45,8 @@ TEST(DRGSetInfoTest, ThrowsForEndIterator) {
 }
 
 TEST(DRGSetInfoTest, ThrowsForIteratorFromDifferentDrg) {
-    DRG<int, int> drg;
-    DRG<int, int> other;
+    DRL<int, int> drg;
+    DRL<int, int> other;
     auto iterator = other.end();
 
     try {

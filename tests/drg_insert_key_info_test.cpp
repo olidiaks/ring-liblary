@@ -1,11 +1,11 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 #include <string>
 
 TEST(DRGInsertKeyInfoTest, InsertsSingleElementIntoEmptyList) {
-    DRG<int, std::string> list;
+    DRL<int, std::string> list;
 
     list.insert(1, "one");
 
@@ -17,7 +17,7 @@ TEST(DRGInsertKeyInfoTest, InsertsSingleElementIntoEmptyList) {
 }
 
 TEST(DRGInsertKeyInfoTest, AppendsElementsInInsertionOrder) {
-    DRG<int, std::string> list;
+    DRL<int, std::string> list;
     list.insert(1, "one");
     auto first = list.end();
     first--;

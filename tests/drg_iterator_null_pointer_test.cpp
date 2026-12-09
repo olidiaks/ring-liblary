@@ -2,11 +2,11 @@
 #include <stdexcept>
 
 #define private public
-#include "../DRG.h"
+#include "../DRL.h"
 #undef private
 
 TEST(DRGIteratorNullPointerTest, PrefixIncrementThrowsForNullPointer) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     try {
         ++iterator;
@@ -17,7 +17,7 @@ TEST(DRGIteratorNullPointerTest, PrefixIncrementThrowsForNullPointer) {
 }
 
 TEST(DRGIteratorNullPointerTest, PostfixIncrementThrowsForNullPointer) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     try {
         iterator++;
@@ -28,7 +28,7 @@ TEST(DRGIteratorNullPointerTest, PostfixIncrementThrowsForNullPointer) {
 }
 
 TEST(DRGIteratorNullPointerTest, AdditionThrowsForNullPointer) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     try {
         static_cast<void>(iterator + 1);
@@ -39,7 +39,7 @@ TEST(DRGIteratorNullPointerTest, AdditionThrowsForNullPointer) {
 }
 
 TEST(DRGIteratorNullPointerTest, AdditionAssignmentThrowsForNullPointer) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     try {
         iterator += 1;
@@ -50,7 +50,7 @@ TEST(DRGIteratorNullPointerTest, AdditionAssignmentThrowsForNullPointer) {
 }
 
 TEST(DRGIteratorNullPointerTest, PrefixDecrementThrowsForNullPointer) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     try {
         --iterator;
@@ -61,7 +61,7 @@ TEST(DRGIteratorNullPointerTest, PrefixDecrementThrowsForNullPointer) {
 }
 
 TEST(DRGIteratorNullPointerTest, PostfixDecrementThrowsForNullPointer) {
-    DRG<int, int>::Iterator iterator;
+    DRL<int, int>::Iterator iterator;
 
     try {
         iterator--;

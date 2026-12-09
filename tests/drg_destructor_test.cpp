@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 namespace {
 
@@ -23,7 +23,7 @@ struct TrackedValue {
 TEST(DRGDestructorTest, DestroysEmptyList) {
     const int initial_instances = TrackedValue::live_instances;
 
-    { DRG<TrackedValue, TrackedValue> list; }
+    { DRL<TrackedValue, TrackedValue> list; }
 
     EXPECT_EQ(TrackedValue::live_instances, initial_instances);
 }
@@ -34,7 +34,7 @@ TEST(DRGDestructorTest, DestroysSingleNodeAndItsValues) {
     const int initial_instances = TrackedValue::live_instances;
 
     {
-        DRG<TrackedValue, TrackedValue> list;
+        DRL<TrackedValue, TrackedValue> list;
         list.insert(list.end(), key, info);
         EXPECT_EQ(TrackedValue::live_instances, initial_instances + 2);
     }
@@ -48,7 +48,7 @@ TEST(DRGDestructorTest, DestroysAllNodesAndTheirValues) {
     const int initial_instances = TrackedValue::live_instances;
 
     {
-        DRG<TrackedValue, TrackedValue> list;
+        DRL<TrackedValue, TrackedValue> list;
         list.insert(list.end(), key, info);
         list.insert(list.end(), key, info);
         list.insert(list.end(), key, info);

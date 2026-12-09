@@ -2,11 +2,11 @@
 
 #include <stdexcept>
 
-#include "../DRG.h"
+#include "../DRL.h"
 
 TEST(DRGForeignIteratorAccessTest, GetKeyRejectsIteratorFromDifferentDrg) {
-    DRG<int, int> drg;
-    DRG<int, int> other;
+    DRL<int, int> drg;
+    DRL<int, int> other;
     other.insert(42, 100);
     auto iterator = other.begin();
 
@@ -14,8 +14,8 @@ TEST(DRGForeignIteratorAccessTest, GetKeyRejectsIteratorFromDifferentDrg) {
 }
 
 TEST(DRGForeignIteratorAccessTest, GetInfoRejectsIteratorFromDifferentDrg) {
-    DRG<int, int> drg;
-    DRG<int, int> other;
+    DRL<int, int> drg;
+    DRL<int, int> other;
     other.insert(42, 100);
     auto iterator = other.begin();
 
@@ -23,8 +23,8 @@ TEST(DRGForeignIteratorAccessTest, GetInfoRejectsIteratorFromDifferentDrg) {
 }
 
 TEST(DRGForeignIteratorAccessTest, SetKeyRejectsIteratorFromDifferentDrg) {
-    DRG<int, int> drg;
-    DRG<int, int> other;
+    DRL<int, int> drg;
+    DRL<int, int> other;
     other.insert(42, 100);
     auto iterator = other.begin();
 
@@ -33,8 +33,8 @@ TEST(DRGForeignIteratorAccessTest, SetKeyRejectsIteratorFromDifferentDrg) {
 }
 
 TEST(DRGForeignIteratorAccessTest, SetInfoRejectsIteratorFromDifferentDrg) {
-    DRG<int, int> drg;
-    DRG<int, int> other;
+    DRL<int, int> drg;
+    DRL<int, int> other;
     other.insert(42, 100);
     auto iterator = other.begin();
 
