@@ -164,6 +164,10 @@ template<typename Key, typename Info>
 typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator++() {
     if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator++: cannot increment a null iterator.");
     pointer = pointer->next;
+    if (pointer == sentinel)
+    {
+        pointer = pointer->next;
+    }
     return *this;
 }
 
@@ -174,6 +178,10 @@ typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator++(int) {
                 std::out_of_range("DRG::Iterator::operator++(int): cannot increment a null iterator.");
     Iterator it(*this);
     pointer = pointer->next;
+    if (pointer == sentinel)
+    {
+        pointer = pointer->next;
+    }
     return it;
 }
 
@@ -206,6 +214,10 @@ template<typename Key, typename Info>
 typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator--() {
     if (pointer == nullptr) throw std::out_of_range("DRG::Iterator::operator--: cannot decrement a null iterator.");
     pointer = pointer->prev;
+    if (pointer == sentinel)
+    {
+        pointer = pointer->next;
+    }
     return *this;
 }
 
@@ -216,6 +228,10 @@ typename DRL<Key, Info>::Iterator DRL<Key, Info>::Iterator::operator--(int) {
                 std::out_of_range("DRG::Iterator::operator--(int): cannot decrement a null iterator.");
     Iterator it(*this);
     pointer = pointer->prev;
+    if (pointer == sentinel)
+    {
+        pointer = pointer->prev;
+    }
     return it;
 }
 
